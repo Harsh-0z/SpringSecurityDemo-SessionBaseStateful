@@ -5,6 +5,7 @@ import com.securitydemo.springsecuritydemo.entities.User;
 import com.securitydemo.springsecuritydemo.service.CustomUserService;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,6 +16,7 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
+@Slf4j
 public class AuthController {
 
     private final CustomUserService  customUserService;
@@ -25,7 +27,7 @@ public class AuthController {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         customUserService.saveUser(user);
-
+        log.info("User is registered successfully {}", user.getEmail());
         response.sendRedirect("/login");
 
 
